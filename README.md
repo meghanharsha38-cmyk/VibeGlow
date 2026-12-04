@@ -29,6 +29,38 @@ open .build/release/VibeGlow
 
 Nothing else to install — VibeGlow has no third-party dependencies and uses SwiftUI/AppKit only.
 
+## Install as a VibeGlow.app
+
+If you'd rather have a double-clickable app than run `swift run` from a terminal, wrap the release build in an app bundle:
+
+```bash
+swift build -c release
+APP=~/Applications/VibeGlow.app
+mkdir -p "$APP/Contents/MacOS"
+cp .build/release/VibeGlow "$APP/Contents/MacOS/"
+cp -R .build/release/VibeGlow_VibeGlow.bundle "$APP/Contents/MacOS/"
+
+cat > "$APP/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key><string>VibeGlow</string>
+    <key>CFBundleIdentifier</key><string>com.harsha.vibeglow</string>
+    <key>CFBundleName</key><string>VibeGlow</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+</dict>
+</plist>
+PLIST
+
+open "$APP"
+```
+
+`VibeGlow_VibeGlow.bundle` holds the artwork used by the Anime Duet style, so copy it alongside the binary.
+
+The app is **not code-signed or notarized**. macOS will warn that it's from an unidentified developer (or that it can't be verified) the first time you launch it: right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security → Open Anyway**.
+
 ## First launch
 
 macOS will ask for permission to control Spotify and/or Apple Music (Automation permission in **System Settings → Privacy & Security → Automation**). VibeGlow needs that to know which song is playing and where it is in the track; it never sends anything off your Mac.
