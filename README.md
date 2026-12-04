@@ -74,3 +74,7 @@ A ✨ icon appears in the menu bar. The dashboard window opens on launch; close 
 | `Sources/Resources/` | Anime character art used by the Anime Duet style |
 
 The overlay is a borderless `NSWindow` at `.statusBar` level that joins all Spaces and ignores mouse events, so it never steals focus from what you're doing.
+
+## License
+
+VibeGlow is released under the [MIT License](LICENSE) — you are free to use, modify, fork and redistribute it, including commercially, as long as the copyright notice and license text are kept.
